@@ -14,8 +14,16 @@ def contatti(request):
             print("Cognome: ", form.cleaned_data["cognome"])
             print("Email: ", form.cleaned_data["email"])
             print("Contenuto: ", form.cleaned_data["contenuto"])
+            print("Salvo il contatto nel DB")
+            nuovo_contatto = form.save()
+            print("new_post: ", nuovo_contatto)
+            print(nuovo_contatto.nome)
+            print(nuovo_contatto.cognome)
+            print(nuovo_contatto.email)
+            print(nuovo_contatto.contenuto)
             #ringraziamenti
             return HttpResponse("<h1>Grazie per avrci contattato</h1>")
+            
     else:
         form = FormContatto()
     context = {"form":form}
