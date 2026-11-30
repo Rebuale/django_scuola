@@ -1,5 +1,6 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from .forms import FormContatto
+from .models import Contatto
 from django.http import HttpResponse
 
 # Create your views here.
@@ -28,3 +29,8 @@ def contatti(request):
         form = FormContatto()
     context = {"form":form}
     return render(request, "forms_app/contatti.html", context)
+
+def listaContatti(request):
+    contatti = Contatto.objects.all()
+    context = {"contatti": contatti}
+    return render(request, "forms_app/lista_contatti.html", context)
