@@ -1,8 +1,22 @@
 from django.shortcuts import render
 from .forms import FormContatto
+from django.http import HttpResponse
 
 # Create your views here.
 def contatti(request):
-    form = FormContatto()
+    #quando da i dati
+    if request.method == "POST":
+        form = FormContatto(request.POST)
+        if form.is_valid():
+            #form.cleaned_data[nome_campo] per accedere ai dati del form sotto forma di stringa python
+            print("Il form è valido")
+            print("Nome: ", form.cleaned_data["nome"])
+            print("Cognome: ", form.cleaned_data["cognome"])
+            print("Email: ", form.cleaned_data["email"])
+            print("Contenuto: ", form.cleaned_data["contenuto"])
+            #ringraziamenti
+            return HttpResponse("<h1>Grazie per avrci contattato</h1>")
+    else:
+        form = FormContatto()
     context = {"form":form}
     return render(request, "forms_app/contatti.html", context)
