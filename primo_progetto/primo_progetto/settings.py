@@ -38,10 +38,13 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    "crispy_forms",
+    "crispy_bootstrap4",
     'prima_app',
     'seconda_app',
     'prova_pratica_1_B',
-    'news'
+    'news',
+    'forms_app'
 ]
 
 MIDDLEWARE = [
