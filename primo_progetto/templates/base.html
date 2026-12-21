@@ -86,16 +86,18 @@
                         <ul class="dropdown-menu" aria-labelledby="newsDropdown">
                             <li><a class="dropdown-item" href="{% url 'forms_app:contatti' %}">Contattaci</a></li>
                             <li><a class="dropdown-item" href="{% url 'forms_app:lista_contatti' %}">Lista Contatti</a></li>
-                        </li>
+                        </ul>
+                    </li>
                 </ul>
-                  {% if user.is_authenticated %}
+                <ul class="navbar-nav ms-auto">
+                    {% if user.is_authenticated %}
                     <li class="nav-item">
                         <span class="nav-link">Ciao, {{ user.username }}</span>
                     </li>
                     <li class="nav-item">
                         <form method="post" action="{% url 'logout' %}" class="d-inline">
-                        {% csrf_token %}
-                        <button type="submit" class="btn btn-link nav-link">Logout</button>
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-link nav-link">Logout</button>
                         </form>
                     </li>
                     {% else %}
@@ -103,6 +105,7 @@
                         <a class="nav-link" href="{% url 'login' %}">Login</a>
                     </li>
                     {% endif %} 
+                </ul>
             </div>
         </div>
     </nav>
