@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags%}
+{% block head_title %} {{block.super}} | Lista Contatti {% endblock head_title %}
+{% block content %}
+ <table class="table table-striped">
+    <thead>
+        <tr>
+            {% if request.user.is_authenticated %}
+                <th>Cancella</th>
+                <th>Modifica</th>
+            {% endif%}
+            <th>Nome</th>
+            <th>Cognome</th>
+            <th>Email</th>
+            <th>Contenuto</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for contatto in contatti %}
+        <tr>
+            {% if request.user.is_authenticated %}
+                <td><a href="{% url 'forms_app:elimina_contatto' contatto.id %}"><i class="fas fa-eraser">Cancella</i></a></td>
+                <td><a href="{% url 'forms_app:modifica_contatto' contatto.id %}"><i class="far fa-edit">Modifica</i></a></td>
+            {% endif %}
+            <td>{{contatto.nome}}</td>
+            <td>{{contatto.cognome}}</td>
+            <td>{{contatto.email}}</td>
+            <td>{{contatto.contenuto}}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+ </table>
+{% endblock content %}
