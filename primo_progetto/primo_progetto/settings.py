@@ -44,7 +44,8 @@ INSTALLED_APPS = [
     'seconda_app',
     'prova_pratica_1_B',
     'news',
-    'forms_app'
+    'forms_app',
+    'accounts'
 ]
 
 MIDDLEWARE = [
@@ -133,4 +134,5 @@ CRISPY_TEMPLATE_PACK = 'bootstrap4'
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap4"
 # Reindirizza alla home page dopo il login (default: /accounts/profile/)
 LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
